@@ -1,0 +1,83 @@
+
+{
+  "plastic": {
+    "name": "Plastic",
+    "materials": ["PET", "HDPE", "PVC", "LDPE", "PP", "PS", "Unknown plastic"],
+    "soil_impact": "Plastic waste can persist in soil and break into smaller plastic particles.",
+    "water_impact": "Plastic debris can pollute water bodies and affect aquatic organisms.",
+    "air_impact": "Open burning can release harmful air pollutants.",
+    "human_impact": "Exposure risks depend on the plastic type, additives and conditions.",
+    "animal_impact": "Animals may ingest plastic pieces or become entangled in plastic waste.",
+    "recycling": "Some plastic types can be recycled through suitable collection and processing systems."
+  },
+  "paper_cardboard": {
+    "name": "Paper and Cardboard",
+    "materials": ["Paper", "Cardboard", "Newspaper", "Coated paper"],
+    "soil_impact": "Clean paper can break down, while coatings and contaminants may affect the process.",
+    "water_impact": "Large amounts of discarded paper can contribute to pollution in waterways.",
+    "air_impact": "Burning paper releases smoke and air pollutants.",
+    "human_impact": "Dust, inks and contaminants may create exposure concerns.",
+    "animal_impact": "Litter can affect wildlife and habitats.",
+    "recycling": "Clean and dry paper and cardboard are commonly recyclable."
+  },
+  "glass": {
+    "name": "Glass",
+    "materials": ["Glass bottle", "Glass jar", "Window glass", "Other glass"],
+    "soil_impact": "Glass persists in the environment and can create physical hazards when broken.",
+    "water_impact": "Discarded glass can remain as debris in waterways.",
+    "air_impact": "Glass itself does not normally release smoke when discarded, but its processing requires energy.",
+    "human_impact": "Broken glass can cause cuts and injuries.",
+    "animal_impact": "Broken glass can physically injure animals.",
+    "recycling": "Suitable glass containers can be recycled through glass collection systems."
+  },
+  "metal": {
+    "name": "Metal",
+    "materials": ["Aluminium", "Steel", "Iron", "Copper", "Unknown metal"],
+    "soil_impact": "Some metal waste can corrode or release substances into surrounding soil.",
+    "water_impact": "Certain metals and metal compounds can contaminate water.",
+    "air_impact": "Metal extraction and processing can generate air pollution.",
+    "human_impact": "Risks depend on the metal, coatings and exposure conditions.",
+    "animal_impact": "Metal debris can cause physical injuries and some metal contamination can affect wildlife.",
+    "recycling": "Many metals can be recovered and recycled."
+  },
+  "organic": {
+    "name": "Organic Waste",
+    "materials": ["Fruit peel", "Vegetable waste", "Leaves", "Food scraps"],
+    "soil_impact": "Proper composting can return organic matter and nutrients to soil.",
+    "water_impact": "Uncontrolled decomposition and runoff can contribute to water pollution.",
+    "air_impact": "Decomposition can produce gases, while burning creates smoke.",
+    "human_impact": "Rotting waste can attract pests and create hygiene problems.",
+    "animal_impact": "Food waste can attract animals and expose them to unsuitable food.",
+    "recycling": "Suitable organic waste can be composted or processed through biogas systems."
+  },
+  "e_waste": {
+    "name": "Electronic Waste",
+    "materials": ["Circuit board", "Battery", "Cable", "Mobile phone", "Computer parts"],
+    "soil_impact": "Improper handling can release hazardous substances into soil.",
+    "water_impact": "Unsafe dismantling and disposal can contaminate water.",
+    "air_impact": "Open burning and unsafe processing can release harmful pollutants.",
+    "human_impact": "Exposure to hazardous substances can pose health risks.",
+    "animal_impact": "Environmental contamination can affect wildlife.",
+    "recycling": "Send to authorised e-waste collection and recycling facilities."
+  },
+  "textile": {
+    "name": "Textile",
+    "materials": ["Cotton", "Polyester", "Wool", "Nylon", "Mixed fabric"],
+    "soil_impact": "Synthetic fibres can persist and contribute to microplastic pollution.",
+    "water_impact": "Textile waste and fibres can enter waterways.",
+    "air_impact": "Burning textiles can release smoke and harmful pollutants.",
+    "human_impact": "Risks depend on fibres, dyes and chemical treatments.",
+    "animal_impact": "Discarded fabric can create entanglement and ingestion risks.",
+    "recycling": "Suitable textiles can be reused, donated or sent for textile recycling."
+  },
+  "other": {
+    "name": "Other Waste",
+    "materials": ["Rubber", "Ceramic", "Composite", "Unknown material"],
+    "soil_impact": "Impact depends on the actual material and any substances it contains.",
+    "water_impact": "Some materials can persist or release contaminants into water.",
+    "air_impact": "Burning unknown materials may release harmful pollutants.",
+    "human_impact": "Cannot be determined reliably without identifying the material.",
+    "animal_impact": "Physical and chemical risks depend on the material.",
+    "recycling": "Identify the material before choosing a recycling or disposal method."
+  }
+}
