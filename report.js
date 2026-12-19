@@ -1,4 +1,4 @@
-function generateImpactReport(result, input) {
+export function generateImpactReport(result, input) {
 
     if (result.error) {
         return {
@@ -7,10 +7,13 @@ function generateImpactReport(result, input) {
         };
     }
 
-    const report = {
+    const analysis = result.analysis;
+
+    return {
+        success: true,
         title: "Environmental Impact Report",
 
-        material: result.material,
+        material: analysis.material,
 
         input_details: {
             category: input.category,
@@ -21,28 +24,17 @@ function generateImpactReport(result, input) {
         },
 
         environmental_impact: {
-            soil: result.soil,
-            water: result.water,
-            air: result.air,
-            human: result.human,
-            animal: result.animal
+            soil: analysis.soil,
+            water: analysis.water,
+            air: analysis.air,
+            human: analysis.human,
+            animal: analysis.animal
         },
 
-        recycling_information: result.recycling,
+        recycling_information: analysis.recycling,
 
-        warnings: result.scenario_warnings,
+        warnings: analysis.scenario_warnings,
 
-        conclusion: createConclusion(result)
+        scenario_comparison: result.comparison.results
     };
-
-    return report;
-}
-
-function createConclusion(result) {
-
-    if (result.scenario_warnings.length > 0) {
-        return "This waste disposal scenario has environmental concerns. Consider a safer disposal or recovery method.";
-    }
-
-    return "Review the environmental impacts and choose an appropriate waste management method.";
 }
