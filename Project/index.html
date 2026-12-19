@@ -1,1 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoVerse | Sustainable Technology</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #07130e;
+    color: #f2f8f3;
+}
+
+nav {
+    width: 100%;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(7, 19, 14, 0.95);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid #1d3829;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #7df5a3;
+}
+
+nav ul {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+nav a {
+    color: #d4e5d8;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #7df5a3;
+}
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 20px;
+    background: radial-gradient(circle at center, #173b28, #07130e 65%);
+}
+
+.tag {
+    color: #7df5a3;
+    border: 1px solid #376a49;
+    padding: 9px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 7vw, 85px);
+    line-height: 1.1;
+    max-width: 950px;
+}
+
+.hero h1 span {
+    color: #7df5a3;
+}
+
+.hero p {
+    color: #a9c0ae;
+    max-width: 650px;
+    line-height: 1.8;
+    margin: 25px 0 35px;
+    font-size: 17px;
+}
+
+.btn {
+    padding: 15px 28px;
+    border-radius: 8px;
+    background: #7df5a3;
+    color: #07130e;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #b0ffc5;
+    transform: translateY(-3px);
+}
+
+section {
+    padding: 90px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.section-desc {
+    text-align: center;
+    color: #a9c0ae;
+    margin: 0 auto 50px;
+    max-width: 650px;
+    line-height: 1.7;
+}
+
+.gateways {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.gateway {
+    padding: 40px;
+    background: #10251a;
+    border: 1px solid #284a35;
+    border-radius: 18px;
+    transition: 0.3s;
+}
+
+.gateway:hover {
+    transform: translateY(-8px);
+    border-color: #7df5a3;
+    box-shadow: 0 15px 40px rgba(61, 255, 125, 0.08);
+}
+
+.gateway .number {
+    color: #7df5a3;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+.gateway h3 {
+    font-size: 28px;
+    margin: 22px 0 15px;
+}
+
+.gateway p {
+    color: #a9c0ae;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+.gateway a {
+    color: #7df5a3;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.mission {
+    background: #0c1d13;
+    text-align: center;
+}
+
+.mission h2 {
+    font-size: 38px;
+    margin-bottom: 25px;
+}
+
+.mission p {
+    color: #b6c9ba;
+    line-height: 1.9;
+    max-width: 800px;
+    margin: auto;
+    font-size: 17px;
+}
+
+/* QUIZ */
+
+.quiz-section {
+    background: #07130e;
+}
+
+.quiz-box {
+    max-width: 750px;
+    margin: auto;
+    padding: 35px;
+    background: #10251a;
+    border: 1px solid #284a35;
+    border-radius: 18px;
+}
+
+.quiz-top {
+    display: flex;
+    justify-content: space-between;
+    color: #7df5a3;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+.progress {
+    width: 100%;
+    height: 6px;
+    background: #263c2e;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: #7df5a3;
+    transition: 0.3s;
+}
+
+#question {
+    font-size: 23px;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+.options {
+    display: grid;
+    gap: 13px;
+}
+
+.option {
+    padding: 16px;
+    text-align: left;
+    background: #193424;
+    color: #e5f5e9;
+    border: 1px solid #355440;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.2s;
+}
+
+.option:hover:not(:disabled) {
+    border-color: #7df5a3;
+    background: #244832;
+}
+
+.option:disabled {
+    cursor: default;
+}
+
+.option.correct {
+    background: #174b2b;
+    border-color: #7df5a3;
+}
+
+.option.wrong {
+    background: #512727;
+    border-color: #ff8585;
+}
+
+#feedback {
+    min-height: 25px;
+    margin-top: 18px;
+    color: #7df5a3;
+    font-size: 14px;
+}
+
+.quiz-controls {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+#result {
+    text-align: center;
+    display: none;
+}
+
+#result h3 {
+    color: #7df5a3;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+#result p {
+    color: #b6c9ba;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.mission {
+    background: #0c1d13;
+    text-align: center;
+}
+
+footer {
+    padding: 30px;
+    text-align: center;
+    border-top: 1px solid #1d3829;
+    color: #82988a;
+    font-size: 14px;
+}
+
+@media(max-width: 700px) {
+    nav {
+        padding: 18px 5%;
+    }
+
+    nav ul {
+        gap: 13px;
+        font-size: 12px;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .gateways {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 65px 6%;
+    }
+
+    .gateway {
+        padding: 28px;
+    }
+
+    .section-title {
+        font-size: 30px;
+    }
+
+    .quiz-box {
+        padding: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">EcoVerse.</div>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#explore">Explore</a></li>
+        <li><a href="#quiz">Quiz</a></li>
+        <li><a href="#mission">Mission</a></li>
+    </ul>
+</nav>
+
+<header class="hero" id="home">
+
+    <div class="tag">TECHNOLOGY FOR A SUSTAINABLE FUTURE</div>
+
+    <h1>
+        A Smarter Way<br>
+        To Build A <span>Greener World.</span>
+    </h1>
+
+    <p>
+        Bringing artificial intelligence, interactive learning
+        and environmental awareness together to inspire
+        meaningful sustainable change.
+    </p>
+
+    <a href="#explore" class="btn">Explore EcoVerse →</a>
+
+</header>
+
+<section id="explore">
+
+    <h2 class="section-title">Explore Our Ecosystem</h2>
+
+    <p class="section-desc">
+        Two innovative approaches. One shared mission.
+        Choose where you want to begin.
+    </p>
+
+    <div class="gateways">
+
+        <div class="gateway">
+            <div class="number">01 / INTELLIGENCE</div>
+
+            <h3>AI Waste Management</h3>
+
+            <p>
+                Discover what your waste really is.
+                Identify materials, understand environmental
+                impacts and explore responsible disposal,
+                reuse and recycling solutions.
+            </p>
+
+            <a href="ai.html">Explore AI System →</a>
+        </div>
+
+        <div class="gateway">
+            <div class="number">02 / EXPERIENCE</div>
+
+            <h3>Sustainability Arcade</h3>
+
+            <p>
+                Learn by playing. Explore environmental
+                challenges, make sustainable decisions
+                and discover how everyday choices can
+                influence our planet.
+            </p>
+
+            <a href="games.html">Enter The Arcade →</a>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="quiz-section" id="quiz">
+
+    <h2 class="section-title">Test Your Green Knowledge</h2>
+
+    <p class="section-desc">
+        How much do you know about sustainability?
+        Take the challenge and find out.
+    </p>
+
+    <div class="quiz-box">
+
+        <div id="quiz-content">
+
+            <div class="quiz-top">
+                <span id="question-number">Question 1 / 5</span>
+                <span id="score">Score: 0</span>
+            </div>
+
+            <div class="progress">
+                <div class="progress-bar" id="progress"></div>
+            </div>
+
+            <h3 id="question"></h3>
+
+            <div class="options" id="options"></div>
+
+            <p id="feedback"></p>
+
+            <div class="quiz-controls">
+                <button class="btn" id="next" onclick="nextQuestion()" disabled>
+                    Next →
+                </button>
+            </div>
+
+        </div>
+
+        <div id="result">
+            <h3>Quiz Completed!</h3>
+            <p id="result-text"></p>
+            <button class="btn" onclick="restartQuiz()">Try Again ↻</button>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="mission" id="mission">
+
+    <h2>Our Mission</h2>
+
+    <p>
+        Sustainability should not remain just an idea.
+        Through accessible technology, artificial intelligence
+        and interactive education, EcoVerse aims to transform
+        environmental awareness into informed decisions
+        and responsible everyday actions.
+    </p>
+
+</section>
+
+<footer>
+    <p>EcoVerse | Technology With A Purpose 🌱</p>
+    <p style="margin-top:10px;">
+        Building awareness. Inspiring action. Creating change.
+    </p>
+</footer>
+
+<script>
+
+const questions = [
+    {
+        question: "Which of these items should be sent to an authorised e-waste collection facility?",
+        options: [
+            "Old mobile phone",
+            "Vegetable peels",
+            "Paper napkin",
+            "Fresh flowers"
+        ],
+        answer: 0
+    },
+    {
+        question: "Which action helps conserve water?",
+        options: [
+            "Leaving taps running",
+            "Fixing leaking taps",
+            "Washing vehicles daily with a hose",
+            "Ignoring water leaks"
+        ],
+        answer: 1
+    },
+    {
+        question: "What is composting mainly used for?",
+        options: [
+            "Producing plastic",
+            "Burning waste",
+            "Turning organic waste into useful material",
+            "Making electronic devices"
+        ],
+        answer: 2
+    },
+    {
+        question: "Which energy source is renewable?",
+        options: [
+            "Coal",
+            "Petroleum",
+            "Natural gas",
+            "Solar energy"
+        ],
+        answer: 3
+    },
+    {
+        question: "What is the best first step when an electronic device stops working?",
+        options: [
+            "Throw it into a regular bin",
+            "Check whether it can be repaired",
+            "Burn it",
+            "Dump it outdoors"
+        ],
+        answer: 1
+    }
+];
+
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+
+function loadQuestion() {
+
+    answered = false;
+
+    const q = questions[currentQuestion];
+
+    document.getElementById("question-number").textContent =
+        `Question ${currentQuestion + 1} / ${questions.length}`;
+
+    document.getElementById("score").textContent =
+        `Score: ${score}`;
+
+    document.getElementById("question").textContent = q.question;
+
+    document.getElementById("progress").style.width =
+        `${(currentQuestion / questions.length) * 100}%`;
+
+    document.getElementById("feedback").textContent = "";
+
+    const optionsBox = document.getElementById("options");
+
+    optionsBox.innerHTML = "";
+
+    q.options.forEach((option, index) => {
+
+        const button = document.createElement("button");
+
+        button.className = "option";
+        button.textContent = option;
+
+        button.onclick = () => checkAnswer(index, button);
+
+        optionsBox.appendChild(button);
+
+    });
+
+    document.getElementById("next").disabled = true;
+
+    document.getElementById("next").textContent =
+        currentQuestion === questions.length - 1
+        ? "See Result →"
+        : "Next →";
+
+}
+
+function checkAnswer(index, selectedButton) {
+
+    if (answered) return;
+
+    answered = true;
+
+    const correct = questions[currentQuestion].answer;
+
+    const buttons = document.querySelectorAll(".option");
+
+    buttons.forEach(button => button.disabled = true);
+
+    if (index === correct) {
+
+        score++;
+
+        selectedButton.classList.add("correct");
+
+        document.getElementById("feedback").textContent =
+            "Correct! Great job. 🌱";
+
+    } else {
+
+        selectedButton.classList.add("wrong");
+
+        buttons[correct].classList.add("correct");
+
+        document.getElementById("feedback").textContent =
+            "Not quite! The correct answer is highlighted.";
+
+    }
+
+    document.getElementById("score").textContent =
+        `Score: ${score}`;
+
+    document.getElementById("next").disabled = false;
+
+}
+
+function nextQuestion() {
+
+    if (!answered) return;
+
+    currentQuestion++;
+
+    if (currentQuestion < questions.length) {
+
+        loadQuestion();
+
+    } else {
+
+        showResult();
+
+    }
+
+}
+
+function showResult() {
+
+    document.getElementById("quiz-content").style.display = "none";
+
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("result-text").textContent =
+        `You scored ${score} out of ${questions.length}! ${
+            score === 5
+            ? "Excellent! You're a sustainability champion! 🌍"
+            : score >= 3
+            ? "Good work! Keep learning and making greener choices."
+            : "Keep exploring EcoVerse to improve your sustainability knowledge!"
+        }`;
+
+    document.getElementById("progress").style.width = "100%";
+
+}
+
+function restartQuiz() {
+
+    currentQuestion = 0;
+    score = 0;
+
+    document.getElementById("quiz-content").style.display = "block";
+
+    document.getElementById("result").style.display = "none";
+
+    loadQuestion();
+
+}
+
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+
+    link.addEventListener("click", function(e) {
+
+        const target = document.querySelector(this.getAttribute("href"));
+
+        if (target) {
+
+            e.preventDefault();
+
+            target.scrollIntoView({
+                behavior: "smooth"
+            });
+
+        }
+
+    });
+
+});
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
 
