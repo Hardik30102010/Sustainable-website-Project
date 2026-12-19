@@ -1,3 +1,4 @@
+from calculator import analyze_impact
 def compare_scenarios(category, environment, database):
 
     scenarios = [
