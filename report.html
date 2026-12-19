@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Environmental Impact Report</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5f2;
+            padding: 20px;
+            color: #26352a;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .section {
+            background: white;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 12px;
+        }
+
+        h1, h2 {
+            color: #236b42;
+        }
+
+        .item {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        button {
+            padding: 12px 18px;
+            background: #236b42;
+            color: white;
+            border: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Environmental Impact Report</h1>
+
+    <div id="report">
+        <p>Waiting for analysis...</p>
+    </div>
+
+</div>
+
+<script type="module">
+    import { runWasteAnalysis } from "./analyzer.js";
+
+    const input = {
+        category: "plastic",
+        material: "PET",
+        quantity: 2,
+        unit: "items",
+        disposal_method: "recycling",
+        environment: "land"
+    };
+
+    async function displayReport() {
+        const reportElement = document.getElementById("report");
+
+        try {
+            const report = await runWasteAnalysis(input);
+
+            if (!report.success) {
+                reportElement.textContent = report.message;
+                return;
+            }
+
+            reportElement.replaceChildren();
+
+            function addSection(title, content) {
+                const section = document.createElement("div");
+                section.className = "section";
+
+                const heading = document.createElement("h2");
+                heading.textContent = title;
+
+                const paragraph = document.createElement("p");
+                paragraph.textContent = content;
+
+                section.append(heading, paragraph);
+                reportElement.append(section);
+            }
+
+            addSection("Material", report.material);
+
+            for (const [name, impact] of Object.entries(report.environmental_impact)) {
+                addSection(name.toUpperCase(), impact);
+            }
+
+            addSection("Recycling Information", report.recycling_information);
+
+            addSection("Warnings", report.warnings.join("\n") || "No scenario warnings returned.");
+
+            addSection(
+                "Scenario Comparison",
+                JSON.stringify(report.scenario_comparison, null, 2)
+            );
+
+            addSection("Conclusion", report.conclusion || "Review the report before choosing a disposal method.");
+
+        } catch (error) {
+            reportElement.textContent = "Analysis failed: " + error.message;
+        }
+    }
+
+    displayReport();
+</script>
+
+</body>
+</html>
