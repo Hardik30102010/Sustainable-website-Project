@@ -1,8 +1,10 @@
+
 {
-  "category": "Plastic",
-  "material": "PET",
+  "category": "",
+  "material": "",
   "quantity": 1,
   "unit": "item",
-  "disposal_method": "Outdoor disposal",
-  "environment": "Land"
+  "disposal_method": "",
+  "environment": ""
 }
+
