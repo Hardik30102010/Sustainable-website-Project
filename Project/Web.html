@@ -239,9 +239,17 @@ const ctx = canvas.getContext("2d");
 canvas.width = 1200;
 canvas.height = 700;
 
+function getCanvasPoint(event) {
+    const rect = canvas.getBoundingClientRect();
+    return {
+        x: (event.clientX - rect.left) * canvas.width / rect.width,
+        y: (event.clientY - rect.top) * canvas.height / rect.height
+    };
+}
+
 // ===== Images =====
       const stump = new Image();
-stump.src = "assets/stump.png";
+      stump.src = "assets/Stump.png";
       const coin = new Image();
 coin.src = "assets/coin.png";
 
@@ -285,7 +293,7 @@ let game = {
     trees: 25,
     furniture: 0,
     day: 1,
-   message: "Welcome! Complete the contract, but protect your forest."
+   message: "Welcome! Complete the contract, but protect your forest.",
     contractAccepted: false,
     showContract: true
 };
@@ -302,7 +310,6 @@ for (let i = 0; i < game.trees; i++) {
         x: Math.random() * 650 + 30,
         y: Math.random() * 350 + 250
     });
-      game.treesPlanted++;
 
 } 
       let plantSpots = [];
@@ -320,10 +327,7 @@ const acceptBtn = {
 // ===== Mouse =====
 canvas.addEventListener("click", function(e){
 
-    const rect = canvas.getBoundingClientRect();
-
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    const { x, y } = getCanvasPoint(e);
 
     if(game.showContract){
 
@@ -588,10 +592,7 @@ function waterNearbySapling() {
     game.message = "Move closer to a sapling to water it.";
       }
       canvas.addEventListener("click", function(e) {
-    const rect = canvas.getBoundingClientRect();
-
-    const mx = (e.clientX - rect.left) * canvas.width / rect.width;
-    const my = (e.clientY - rect.top) * canvas.height / rect.height;
+    const { x: mx, y: my } = getCanvasPoint(e);
 
     for (let i = 0; i < plantSpots.length; i++) {
         const spot = plantSpots[i];
@@ -613,7 +614,6 @@ game.treesPlanted++;
 game.message = "You planted a sapling! It needs water and care.";
 
             plantSpots.splice(i, 1);
-            game.treesPlanted++;
             break;
         }
     }
@@ -637,6 +637,8 @@ game.message = "You planted a sapling! It needs water and care.";
 
 // ===== Loop =====
 function gameLoop() {
+    if (game.gameOver) return;
+
     updatePlayer();
     
     draw();
@@ -654,9 +656,7 @@ canvas.addEventListener("click", function(e){
 
     if(!game.contractAccepted) return;
 
-    const rect = canvas.getBoundingClientRect();
-    const mx = e.clientX - rect.left;
-    const my = e.clientY - rect.top;
+    const { x: mx, y: my } = getCanvasPoint(e);
 
     for(let i = forest.length - 1; i >= 0; i--){
 
@@ -707,10 +707,7 @@ if (forest.length === 0) {
 
     if(!game.canPlant) return;
 
-    const rect = canvas.getBoundingClientRect();
-
-    const mx = e.clientX - rect.left;
-    const my = e.clientY - rect.top;
+          const { x: mx, y: my } = getCanvasPoint(e);
 
     // Plant button
     if(
@@ -725,6 +722,7 @@ if (forest.length === 0) {
             y: Math.random()*350+250
         });
 
+        game.treesPlanted++;
         game.canPlant = false;
         game.showWarning = false;
 
@@ -733,9 +731,26 @@ if (forest.length === 0) {
 });
 
 // ===== Make Furniture =====
+function finishGame() {
+    game.gameOver = true;
+
+    document.getElementById("final-money").textContent = "Final Money: ₹" + game.money;
+    document.getElementById("final-furniture").textContent = "Furniture Made: " + game.furniture;
+    document.getElementById("final-trees-cut").textContent = "Trees Cut: " + game.treesCut;
+    document.getElementById("final-trees-planted").textContent = "Trees Planted: " + game.treesPlanted;
+
+    const sustainabilityScore = game.treesCut === 0
+        ? 100
+        : Math.min(100, Math.round(game.treesPlanted / game.treesCut * 100));
+    document.getElementById("final-score").textContent =
+        "Sustainability Score: " + sustainabilityScore + "%";
+
+    showPage("end");
+}
+
 document.addEventListener("keydown", function(e){
 
-    if(!game.contractAccepted) return;
+    if(!game.contractAccepted || game.gameOver) return;
 
     if(e.code === "Space"){
 
@@ -744,6 +759,10 @@ document.addEventListener("keydown", function(e){
             game.wood -= 5;
             game.furniture++;
             game.money += 40;
+
+            if (game.furniture >= game.contractGoal) {
+                finishGame();
+            }
 
         }
 
