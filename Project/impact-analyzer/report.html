@@ -63,6 +63,10 @@ label {
     <div class="section">
     <h2>Waste Details</h2>
 
+        <label>Upload Waste Image</label>
+<input type="file" id="wasteImage" accept="image/*">
+
+<img id="preview" width="200" style="display:none;">
     <form id="wasteForm">
 
         <label>Waste Category</label>
@@ -182,6 +186,19 @@ form.addEventListener("submit", async function(event) {
     } catch (error) {
         reportElement.textContent = "Analysis failed: " + error.message;
     }
+});
+    const wasteImage = document.getElementById("wasteImage");
+const preview = document.getElementById("preview");
+
+wasteImage.addEventListener("change", function() {
+
+    const file = wasteImage.files[0];
+
+    if (file) {
+        preview.src = URL.createObjectURL(file);
+        preview.style.display = "block";
+    }
+
 });
 </script>
 
